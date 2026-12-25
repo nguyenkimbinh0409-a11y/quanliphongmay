@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabManager – Người dùng</title>
+  <link rel="stylesheet" href="css/suco.css">
+  <link rel="stylesheet" href="css/chung.css">
+  <link rel="stylesheet" href="css/nguoidung.css">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">🏢</span>
+        <div><b>LabManager</b><small>Pro</small></div>
+      </div>
+      <nav id="menu">
+        <a href="tongquan.html"><i>📊</i>Tổng quan</a>
+        <a href="lich.html"><i>📅</i>Đặt lịch ca</a>
+        <a href="phong-may.html"><i>🖥️</i>Phòng máy</a>
+        <a href="maytinh.html"><i>💻</i>Máy tính</a>
+        <a href="suco.html"><i>🔧</i>Sự cố &amp; bảo trì</a>
+        <a href="baocao.html"><i>📈</i>Báo cáo</a>
+        <a href="nguoidung.html" class="active"><i>👥</i>Người dùng</a>
+      </nav>
+      <div class="me">
+        <span class="avatar">HN</span>
+        <div><b>Tổng quan</b><small>Quản trị viên</small></div>
+        <button type="button" id="btnDangXuat" class="btn-logout" title="Đăng xuất">⏻ Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="header">
+        <div>
+          <h1>Quản lý người dùng 👥</h1>
+          <p>Danh sách tài khoản quản trị viên, giảng viên, kỹ thuật viên và sinh viên.</p>
+        </div>
+        <div class="header-right">
+          <span class="date" id="homNay"></span>
+          <button class="btn-dark" id="btnThem">+ Thêm người dùng</button>
+          <button class="btn-light" id="btnDangXuatTren" type="button">⏻ Đăng xuất</button>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="stat c-blue">
+          <div class="stat-top"><span class="label">Tổng người dùng</span><span class="icon">👥</span></div>
+          <strong id="tkTong">0</strong>
+          <small>Tất cả tài khoản</small>
+        </div>
+        <div class="stat c-green">
+          <div class="stat-top"><span class="label">Đang hoạt động</span><span class="icon">✅</span></div>
+          <strong id="tkHoatDong">0</strong>
+          <small>Có thể đăng nhập</small>
+        </div>
+        <div class="stat c-orange">
+          <div class="stat-top"><span class="label">Giảng viên</span><span class="icon">🎓</span></div>
+          <strong id="tkGiangVien">0</strong>
+          <small>Được đặt lịch ca</small>
+        </div>
+        <div class="stat c-red">
+          <div class="stat-top"><span class="label">Bị khóa</span><span class="icon">🔒</span></div>
+          <strong id="tkKhoa">0</strong>
+          <small class="red">Không thể đăng nhập</small>
+        </div>
+      </section>
+
+      <section class="box user-box">
+        <div class="toolbar">
+          <input type="search" id="timKiem" placeholder="🔍 Tìm theo tên, email, mã...">
+          <select id="locVaiTro">
+            <option value="">Tất cả vai trò</option>
+            <option>Quản trị viên</option>
+            <option>Giảng viên</option>
+            <option>Kỹ thuật viên</option>
+            <option>Sinh viên</option>
+          </select>
+          <select id="locTrangThai">
+            <option value="">Tất cả trạng thái</option>
+            <option>Hoạt động</option>
+            <option>Bị khóa</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="bangNguoiDung">
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Số điện thoại</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th class="center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="thanBang"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="khongCo" hidden>Không tìm thấy người dùng phù hợp.</p>
+
+        <div class="paging">
+          <span id="thongTinTrang"></span>
+          <div>
+            <button class="btn-page" id="truoc">‹ Trước</button>
+            <button class="btn-page" id="sau">Sau ›</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <form class="modal-box" id="form" novalidate>
+      <h3 id="tieuDeModal">Thêm người dùng</h3>
+
+      <label>Họ tên
+        <input type="text" id="fTen" required>
+        <small class="err" id="eTen"></small>
+      </label>
+      <label>Email
+        <input type="email" id="fEmail" required>
+        <small class="err" id="eEmail"></small>
+      </label>
+      <label>Số điện thoại
+        <input type="text" id="fSdt" required>
+        <small class="err" id="eSdt"></small>
+      </label>
+      <div class="row2">
+        <label>Vai trò
+          <select id="fVaiTro">
+            <option>Quản trị viên</option>
+            <option>Giảng viên</option>
+            <option>Kỹ thuật viên</option>
+            <option selected>Sinh viên</option>
+          </select>
+        </label>
+        <label>Trạng thái
+          <select id="fTrangThai">
+            <option>Hoạt động</option>
+            <option>Bị khóa</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-light" id="btnHuy">Hủy</button>
+        <button type="submit" class="btn-dark">Lưu</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/nguoidung.js"></script>
+  <script>
+    (function () {
+      function dangXuat() {
+        if (!confirm('Bạn có chắc muốn đăng xuất?')) { return; }
+        try {
+          localStorage.removeItem('phongMayDemoSession');
+          localStorage.removeItem('labmanager_current_user');
+          localStorage.removeItem('labmanager_phien_da_ap_dung');
+        } catch (e) { }
+        window.location.href = 'dangnhap.html';
+      }
+      ['btnDangXuat', 'btnDangXuatTren'].forEach(function (id) {
+        var nut = document.getElementById(id);
+        if (nut) { nut.addEventListener('click', dangXuat); }
+      });
+    })();
+  </script>
+</body>
+</html>

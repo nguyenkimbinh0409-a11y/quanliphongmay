@@ -1,0 +1,124 @@
+.rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #f8f9fe;
+  border: 1px solid var(--line);
+  border-left: 5px solid #c3cae0;
+}
+
+.room.busy {
+  background: #fde4e8;
+  border-color: var(--red);
+}
+
+.dot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c3cae0;
+}
+
+.busy .dot {
+  background: var(--red);
+  box-shadow: 0 0 0 6px rgba(229, 56, 79, .18);
+}
+
+.room h3 {
+  flex: none;
+  width: 160px;
+  margin: 0;
+  font-size: 18px;
+}
+
+.room .st {
+  flex: none;
+  width: 140px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.busy .st {
+  color: var(--red);
+}
+
+.room .lop {
+  flex: 1;
+  min-width: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.busy .lop {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.room .ca {
+  color: var(--mute);
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.busy .ca {
+  color: var(--ink);
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 22px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.lg-red {
+  background: var(--red);
+}
+
+.lg-gray {
+  background: #c3cae0;
+}
+@media (max-width: 760px) {
+  .room {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 14px;
+  }
+
+  .room h3 {
+    flex: 1;
+    width: auto;
+    font-size: 17px;
+  }
+
+  .room .st {
+    width: auto;
+  }
+
+  .room .lop,
+  .room .ca {
+    flex-basis: 100%;
+    text-align: left;
+  }
+}

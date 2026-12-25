@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng máy – LabManager</title>
+  <link rel="stylesheet" href="css/chung.css">
+  <link rel="stylesheet" href="css/phong-may.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính"></aside>
+    <main class="content">
+      <header class="header">
+        <div>
+          <h1>Phòng máy</h1>
+          <p>Tình trạng 4 phòng máy hiện tại.</p>
+        </div>
+      </header>
+      <section class="page">
+        <div class="box">
+          <div class="rooms" id="rooms"></div>
+          <div class="legend">
+            <span><i class="lg-red"></i>Đang có lớp thực hành</span>
+            <span><i class="lg-gray"></i>Trống</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/taikhoan.js"></script>
+  <script src="js/lich.js"></script>
+  <script src="js/phong-may.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo & Thống kê – LabManager</title>
+  <link rel="stylesheet" href="css/baocao.css">
+  <link rel="stylesheet" href="css/chung.css">
+  <link rel="stylesheet" href="css/taikhoan.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <span class="logo">🏢</span>
+        <div><b>LabManager</b><small>Pro</small></div>
+      </div>
+      <nav id="menu">
+        <a href="tongquan.html"><i>📊</i>Tổng quan</a>
+        <a href="lich.html"><i>📅</i>Đặt lịch ca</a>
+        <a href="phong-may.html"><i>🖥️</i>Phòng máy</a>
+        <a href="maytinh.html"><i>💻</i>Máy tính</a>
+        <a href="suco.html"><i>🔧</i>Sự cố &amp; bảo trì</a>
+        <a href="baocao.html" class="active"><i>📈</i>Báo cáo</a>
+        <a href="nguoidung.html"><i>👥</i>Người dùng</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="header">
+        <div>
+          <h1>Báo cáo</h1>
+          <p>Thống kê ca sử dụng, chi phí bảo trì và tình trạng thiết bị</p>
+        </div>
+        <div class="header-right">
+          <span class="date" id="homNay">--/--/----</span>
+          <button class="btn-dark" id="btnLuu" type="button">Lưu</button>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="stats">
+          <div class="stat c-blue">
+            <div class="stat-top"><span class="label">Ca đang hoạt động</span><span class="icon">⚡</span></div>
+            <strong>0 Ca</strong>
+            <small>Lớp đang thực hành trong phòng máy</small>
+          </div>
+          <div class="stat c-green">
+            <div class="stat-top"><span class="label">Ca đã hoàn thành</span><span class="icon">⌛</span></div>
+            <strong>0 Ca</strong>
+            <small>Trong tháng hiện tại</small>
+          </div>
+          <div class="stat c-orange">
+            <div class="stat-top"><span class="label">Tổng thời gian sử dụng</span><span class="icon">⏱️</span></div>
+            <strong>0 Giờ</strong>
+            <small>Trung bình 0h / ngày</small>
+          </div>
+          <div class="stat c-red">
+            <div class="stat-top"><span class="label">Chi phí sửa chữa</span><span class="icon">💰</span></div>
+            <strong>0 đ</strong>
+            <small class="red">Tổng chi cho linh kiện &amp; bảo trì</small>
+          </div>
+        </section>
+        <section class="charts">
+          <div class="box">
+            <h3>Thời gian sử dụng phòng máy</h3>
+            <div class="chart-container"><canvas id="usageChart"></canvas></div>
+          </div>
+          <div class="box">
+            <h3>Tình trạng máy tính hiện tại</h3>
+            <div class="chart-container"><canvas id="statusChart"></canvas></div>
+          </div>
+        </section>
+        <section class="box">
+          <div class="box-head">
+            <h3>🖥️ Tình trạng thiết bị theo từng phòng máy</h3>
+            <a class="link-more" href="suco.html">Xem danh sách sự cố →</a>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tên phòng máy</th>
+                  <th class="so">Tổng số máy</th>
+                  <th class="so">Máy hoạt động tốt</th>
+                  <th class="so">Máy đang bảo trì/sửa</th>
+                  <th class="so">Máy hỏng chờ xử lý</th>
+                </tr>
+              </thead>
+              <tbody id="bangPhong"></tbody>
+              <tfoot id="tongPhong"></tfoot>
+            </table>
+          </div>
+          <p class="hint">Số liệu lấy từ trang Sự cố &amp; bảo trì (sự cố đang sửa và đang chờ xử lý) và danh sách máy ở
+            trang Máy tính.</p>
+        </section>
+      </div>
+    </main>
+
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/baocao.js"></script>
+  <script>
+    window.DULIEU = window.DULIEU || {nguoiDung: 'Hà Nguyễn'};
+  </script>
+  <script src="js/taikhoan.js"></script>
+  <script>
+    (function () {
+      try {
+        var phien = JSON.parse(localStorage.getItem('phongMayDemoSession') || 'null');
+        if (!phien || !phien.loggedInAt) {return;}
+        if (localStorage.getItem('labmanager_phien_da_ap_dung') === phien.loggedInAt) {return;}
+
+        var email = String(phien.email || '').toLowerCase();
+        var danhSach = docDanhSachNguoiDung();
+        var tim = null;
+        for (var i = 0; i < danhSach.length; i++) {
+          if (danhSach[i].email && danhSach[i].email.toLowerCase() === email) {tim = danhSach[i];}
+        }
+        if (tim === null) {tim = timNguoiTheoTen(phien.name);}
+
+
+        var nguoi = tim ? {ma: tim.ma, ten: tim.ten, vaiTro: tim.vaiTro}
+          : {ten: phien.name, vaiTro: 'Sinh viên'};
+        localStorage.setItem('labmanager_current_user', JSON.stringify(nguoi));
+        localStorage.setItem('labmanager_phien_da_ap_dung', phien.loggedInAt);
+        capNhatGiaoDien();
+      } catch (e) { }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập hệ thống quản lý phòng máy</title>
+  <link rel="stylesheet" href="css/dangnhap.css">
+</head>
+<body>
+  <main class="auth-container">
+    <section id="view-login" class="view">
+      <div class="auth-icon" aria-hidden="true">⌑</div>
+      <h1>Đăng nhập</h1>
+      <p class="subtitle">Đăng nhập vào hệ thống quản lý phòng máy</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="Nhập email của bạn"
+                 autocomplete="username" required>
+          <small class="field-error" id="loginEmailError"></small>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Mật khẩu</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Nhập mật khẩu"
+                 autocomplete="current-password" required>
+          <small class="field-error" id="loginPasswordError"></small>
+        </div>
+        <button type="submit" class="submit-btn">Đăng nhập</button>
+      </form>
+      <p class="footer">Chưa có tài khoản?
+        <a href="#register" class="link" data-view="view-register">Đăng ký</a>
+      </p>
+      <p class="notice">Bản giao diện mẫu: tài khoản được lưu trên trình duyệt hiện tại.</p>
+    </section>
+
+    <section id="view-register" class="view hidden">
+      <div class="auth-icon" aria-hidden="true">＋</div>
+      <h1>Tạo tài khoản</h1>
+      <p class="subtitle">Đăng ký tài khoản mới để sử dụng hệ thống</p>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="registerName">Họ và tên</label>
+          <input id="registerName" name="name" type="text" placeholder="Nhập họ và tên"
+                 autocomplete="name" required>
+          <small class="field-error" id="registerNameError"></small>
+        </div>
+        <div class="field">
+          <label for="registerEmail">Email</label>
+          <input id="registerEmail" name="email" type="email" placeholder="name@example.com"
+                 autocomplete="email" required>
+          <small class="field-error" id="registerEmailError"></small>
+        </div>
+        <div class="field">
+          <label for="registerPassword">Mật khẩu</label>
+          <input id="registerPassword" name="password" type="password" placeholder="Ít nhất 6 ký tự"
+                 autocomplete="new-password" minlength="6" required>
+          <small class="field-error" id="registerPasswordError"></small>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Xác nhận mật khẩu</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Nhập lại mật khẩu"
+                 autocomplete="new-password" required>
+          <small class="field-error" id="confirmPasswordError"></small>
+        </div>
+        <button type="submit" class="submit-btn">Đăng ký</button>
+      </form>
+      <p class="footer">Đã có tài khoản?
+        <a href="#login" class="link" data-view="view-login">Đăng nhập</a>
+      </p>
+    </section>
+
+    <section id="view-forgot" class="view hidden">
+      <div class="auth-icon" aria-hidden="true">?</div>
+      <h1>Quên mật khẩu</h1>
+      <p class="subtitle">Nhập email để kiểm tra tài khoản</p>
+      <form id="forgotForm" novalidate>
+        <div class="field">
+          <label for="forgotEmail">Email</label>
+          <input id="forgotEmail" name="email" type="email" placeholder="Nhập email đã đăng ký" required>
+          <small class="field-error" id="forgotEmailError"></small>
+        </div>
+        <button type="submit" class="submit-btn">Kiểm tra email</button>
+      </form>
+      <p class="footer"><a href="#login" class="link" data-view="view-login">Quay lại đăng nhập</a></p>
+      <p class="notice">Chức năng gửi email đặt lại mật khẩu cần máy chủ/backend.</p>
+    </section>
+
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+  </main>
+  <script src="js/dangnhap.js"></script>
+</body>
+</html>
